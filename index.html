@@ -2,124 +2,94 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101827">
-<title>数字消消乐 · WATCH FIT 5</title>
+<title>腕上游戏工坊 · 智能手表小游戏</title>
 <style>
-:root{--bg:#101827;--panel:#192538;--ink:#f4f7ff;--muted:#9eabc1;--accent:#64e4c2}
+:root{--bg:#101827;--panel:#192538;--line:#2c3e56;--ink:#f4f7ff;--muted:#9eabc1;--accent:#64e4c2}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;touch-action:manipulation}
-body{display:grid;place-items:center}
-#game{width:min(100vw,117.65vh);height:min(100vh,85vw);max-width:480px;max-height:408px;aspect-ratio:480/408;padding:12px 16px 10px;display:flex;flex-direction:column;gap:8px;background:radial-gradient(ellipse at 50% -20%,#263b55 0%,#101827 65%)}
-header{display:flex;align-items:center;justify-content:space-between;min-height:34px}
-.brand{font-size:17px;font-weight:850;letter-spacing:.5px}.brand span{color:var(--accent)}
-.pill{font-size:10px;color:var(--muted);border:1px solid #34445c;border-radius:20px;padding:4px 8px}
-.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
-.stat{background:#1a293d;border:1px solid #2c3e56;border-radius:10px;padding:5px 8px;text-align:center}
-.stat small{display:block;font-size:9px;color:var(--muted);line-height:1.2}
-.stat strong{display:block;font-size:18px;line-height:1.2;font-variant-numeric:tabular-nums}
-#board{flex:1;min-height:0;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr);gap:6px;padding:7px;background:#172438;border:1px solid #30435d;border-radius:15px;box-shadow:inset 0 2px 12px #07101d}
-.tile{border:0;border-radius:9px;display:grid;place-items:center;font-weight:900;font-size:clamp(18px,5.4vw,28px);color:#102033;box-shadow:inset 0 -3px 0 #0002,0 2px 4px #0003;transition:transform .12s,filter .12s;user-select:none}
-.tile:active{transform:scale(.93)}
-.tile.selected{outline:3px solid #fff;outline-offset:1px;transform:scale(.94);filter:brightness(1.15)}
-.tile.empty{background:#22334a;box-shadow:inset 0 2px 5px #0003}
-.t2{background:#72e3cb}.t4{background:#8fd7ff}.t8{background:#a9b4ff}.t16{background:#c5a4ff}.t32{background:#ffb5d2}.t64{background:#ffd27e}.t128{background:#f4ed91}
-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:35px}
-#hint{font-size:10px;color:var(--muted);flex:1}
-.actions{display:flex;gap:7px}
-button{border:1px solid #3a506d;border-radius:9px;background:#22344c;color:var(--ink);font-weight:700;font-size:11px;padding:8px 11px}
-button.primary{background:var(--accent);color:#102b2a;border-color:transparent}
-.overlay{position:fixed;inset:0;background:#07101dcc;display:none;place-items:center;padding:20px}
-.overlay.show{display:grid}
-.dialog{width:min(290px,90vw);background:#1b2a40;border:1px solid #405571;border-radius:18px;padding:22px;text-align:center;box-shadow:0 16px 50px #0008}
-.dialog h2{margin:0 0 8px;font-size:22px}.dialog p{color:var(--muted);font-size:13px;line-height:1.5}
-@media(max-height:350px){#game{padding:7px 12px;gap:5px}.tile{font-size:20px}.stat{padding:3px}.stat strong{font-size:15px}}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header.top{padding:56px 0 40px;background:radial-gradient(ellipse at 50% -30%,#263b55 0%,#101827 70%)}
+.eyebrow{display:inline-block;font-size:12px;color:var(--muted);border:1px solid #34445c;border-radius:20px;padding:4px 12px;margin:0 0 16px}
+h1{margin:0 0 14px;font-size:clamp(28px,6vw,40px);line-height:1.25;letter-spacing:.5px;font-weight:800}
+h1 span{color:var(--accent)}
+.lead{margin:0;color:var(--muted);font-size:16px;max-width:34em}
+section{padding:36px 0;border-top:1px solid #1d2b3f}
+h2{margin:0 0 16px;font-size:20px;font-weight:700}
+h3{margin:0 0 6px;font-size:16px;font-weight:700}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.grid{display:grid;gap:12px}
+@media(min-width:620px){.grid.two{grid-template-columns:1fr 1fr}}
+.item{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.item p{margin:0;color:var(--muted);font-size:14px}
+.badge{display:inline-block;font-size:11px;color:#102b2a;background:var(--accent);border-radius:20px;padding:2px 9px;margin-left:8px;vertical-align:2px;font-weight:700}
+ul{margin:0;padding-left:1.2em}
+li{margin:0 0 6px}
+li::marker{color:var(--accent)}
+.cta{display:inline-block;text-decoration:none;background:var(--accent);color:#102b2a;font-weight:700;font-size:15px;padding:12px 26px;border-radius:10px}
+.cta:hover{filter:brightness(1.08)}
+.note{margin-top:14px;font-size:13px;color:var(--muted)}
+footer{padding:28px 0 56px;border-top:1px solid #1d2b3f;color:var(--muted);font-size:13px}
+footer a{color:var(--muted)}
 </style>
 </head>
 <body>
-<main id="game">
-<header><div class="brand">数字<span>消消乐</span></div><div class="pill">WATCH FIT 5 · 480×408</div></header>
-<section class="stats">
- <div class="stat"><small>得分</small><strong id="score">0</strong></div>
- <div class="stat"><small>剩余步数</small><strong id="moves">25</strong></div>
- <div class="stat"><small>最高纪录</small><strong id="best">0</strong></div>
+
+<header class="top">
+<div class="wrap">
+<p class="eyebrow">腕上游戏工坊</p>
+<h1>给智能手表做的<span>轻量小游戏</span></h1>
+<p class="lead">我们专注小屏幕上的短局游戏：一眼能看清、抬手就能玩、一局两三分钟。目前第一款作品「数字消消乐」已开放网页试玩。</p>
+</div>
+</header>
+
+<main class="wrap">
+
+<section>
+<h2>在线试玩</h2>
+<div class="card">
+<h3>数字消消乐<span class="badge">V1.0</span></h3>
+<p class="muted">5×5 棋盘，25 步以内尽量多消除。点击数字，再点击上下左右相邻的相同数字，凑够三个即可消除，数字会下落并自动补充。界面按 480×408 横向屏幕设计。</p>
+<p style="margin:18px 0 0"><a class="cta" href="game.html">开始试玩</a></p>
+<p class="note">在电脑或手机浏览器中打开即可，无需安装任何东西。</p>
+</div>
 </section>
-<section id="board" aria-label="数字棋盘"></section>
-<footer><div id="hint">点击数字，再点击相邻同数字；凑够三个即可消除。</div><div class="actions"><button id="restart">重开</button><button class="primary" id="help">玩法</button></div></footer>
+
+<section>
+<h2>设计取向</h2>
+<div class="grid two">
+<div class="item"><h3>小屏优先</h3><p>按手表实际像素尺寸排版，数字和按钮都做到手指点得准。</p></div>
+<div class="item"><h3>短局节奏</h3><p>一局两三分钟，随时拿起随时放下，不追求长线留存。</p></div>
+<div class="item"><h3>规则极简</h3><p>一句话讲清玩法，不需要教程和说明文档。</p></div>
+<div class="item"><h3>单手操作</h3><p>所有交互都能用一只手完成，适配抬腕姿势。</p></div>
+</div>
+</section>
+
+<section>
+<h2>关于手环安装</h2>
+<p>当前的「数字消消乐」是<strong>网页试玩原型</strong>，不是手表原生安装包（APK / HAP），不能直接安装到 HUAWEI WATCH FIT 5 或其他手表上。</p>
+<p>要发布真正可安装的版本，还需要确认目标机型开放的穿戴应用开发、调试和分发能力，并完成真机测试。华为官方应用列表以运动健康 App 中该设备的应用市场为准。</p>
+</section>
+
+<section>
+<h2>后续计划</h2>
+<ul>
+<li>在目标设备上完成真机适配与测试</li>
+<li>补充更多适合小屏幕的玩法原型</li>
+<li>根据试玩反馈调整难度与步数</li>
+</ul>
+</section>
+
 </main>
-<div class="overlay" id="overlay"><div class="dialog"><h2 id="dialogTitle">游戏结束</h2><p id="dialogText"></p><button class="primary" id="again">再玩一次</button></div></div>
-<script>
-(()=>{
-const N=5, boardEl=document.querySelector('#board');
-let grid=[],selected=-1,score=0,moves=25,best=0,locked=false;
-try{best=+(localStorage.getItem('num-match-best')||0)}catch(e){}
-const $=s=>document.querySelector(s);
-const values=[2,2,2,2,4,4,4,8,8,16];
-const rand=()=>values[Math.floor(Math.random()*values.length)];
-const neighbors=i=>[i-5,i+5,...(i%5?[i-1]:[]),...(i%5<4?[i+1]:[])].filter(j=>j>=0&&j<25);
-function group(start){
- const v=grid[start];if(!v)return [];
- const seen=new Set([start]),stack=[start];
- while(stack.length){const i=stack.pop();for(const j of neighbors(i))if(!seen.has(j)&&grid[j]===v){seen.add(j);stack.push(j)}}
- return [...seen];
-}
-function render(){
- boardEl.innerHTML='';
- grid.forEach((v,i)=>{
-  const b=document.createElement('button');b.className='tile '+(v?'t'+v:'empty')+(selected===i?' selected':'');
-  b.textContent=v||'';b.setAttribute('aria-label',v?`第${i+1}格，数字${v}`:'空格');b.addEventListener('click',()=>tap(i));boardEl.appendChild(b);
- });
- $('#score').textContent=score;$('#moves').textContent=moves;$('#best').textContent=best;
-}
-function tap(i){
- if(locked||moves<=0)return;
- if(selected<0){selected=i;render();return}
- if(i===selected){selected=-1;render();return}
- const a=selected,b=i;selected=-1;
- if(!neighbors(a).includes(b)){selected=b;render();$('#hint').textContent='请选择上下左右相邻的数字。';return}
- if(grid[a]!==grid[b]){selected=b;render();$('#hint').textContent='数字要相同哦，再试一次。';return}
- const g=group(a);
- if(g.length<3){selected=b;render();$('#hint').textContent='至少需要三个连在一起的相同数字。';return}
- eliminate(g);
-}
-function eliminate(cells){
- locked=true;moves--;
- const val=grid[cells[0]],gain=cells.length*val*10+(cells.length-2)*val*5;
- score+=gain;$('#hint').textContent=`漂亮！消除了 ${cells.length} 个 ${val}，+${gain} 分`;
- cells.forEach(i=>grid[i]=0);render();
- setTimeout(()=>{
-  for(let c=0;c<N;c++){
-   const vals=[];for(let r=N-1;r>=0;r--){const v=grid[r*N+c];if(v)vals.push(v)}
-   for(let r=N-1;r>=0;r--)grid[r*N+c]=vals[N-1-r]||0;
-   let empty=[];for(let r=0;r<N;r++)if(!grid[r*N+c])empty.push(r);
-   empty.forEach(r=>grid[r*N+c]=rand());
-  }
-  best=Math.max(best,score);try{localStorage.setItem('num-match-best',best)}catch(e){}
-  locked=false;render();
-  if(moves<=0)endGame();
- },220);
-}
-function endGame(){
- $('#dialogTitle').textContent='本局结束';
- $('#dialogText').textContent=`你的得分是 ${score} 分。最高纪录：${best} 分。`;
- $('#overlay').classList.add('show');
-}
-function reset(){
- grid=Array.from({length:25},rand);selected=-1;score=0;moves=25;locked=false;
- $('#overlay').classList.remove('show');$('#hint').textContent='点击数字，再点击相邻同数字；凑够三个即可消除。';render();
-}
-$('#restart').onclick=reset;
-$('#again').onclick=reset;
-$('#help').onclick=()=>{$('#dialogTitle').textContent='玩法说明';$('#dialogText').textContent='先点击一个数字，再点击它上下左右相邻、且数字相同的位置。连成三个或以上即可消除。每次消除消耗一步，数字会下落并补充。';$('#overlay').classList.add('show')};
-let touchStart=null;
-boardEl.addEventListener('touchstart',e=>{const t=e.changedTouches[0];touchStart={x:t.clientX,y:t.clientY}},{passive:true});
-boardEl.addEventListener('touchend',e=>{
- if(!touchStart)return;const t=e.changedTouches[0],dx=t.clientX-touchStart.x,dy=t.clientY-touchStart.y;touchStart=null;
- if(Math.hypot(dx,dy)<22)return;
- const el=document.elementFromPoint(t.clientX,t.clientY)?.closest('.tile');if(el){const idx=[...boardEl.children].indexOf(el);if(idx>=0)tap(idx)}
-},{passive:true});
-reset();
-})();
-</script>
+
+<footer class="wrap">
+<p>腕上游戏工坊 · 智能手表小游戏<br>
+本页面由 GitHub Pages 提供，<a href="https://github.com/yoocy/wrist-game-studio">查看源码仓库</a>。</p>
+</footer>
+
 </body>
 </html>
